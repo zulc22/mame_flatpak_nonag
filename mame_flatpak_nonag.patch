@@ -1,0 +1,98 @@
+diff --git a/gen_diff.sh b/gen_diff.sh
+new file mode 100755
+index 0000000..a444554
+--- /dev/null
++++ b/gen_diff.sh
+@@ -0,0 +1,2 @@
++#!/usr/bin/sh
++git diff --staged -M
+diff --git a/nonag.patch b/nonag.patch
+new file mode 100644
+index 0000000..6819b4b
+--- /dev/null
++++ b/nonag.patch
+@@ -0,0 +1,8 @@
++diff --git a/src/frontend/mame/ui/ui.cpp b/src/frontend/mame/ui/ui.cpp
++--- a/src/frontend/mame/ui/ui.cpp
+++++ b/src/frontend/mame/ui/ui.cpp
++@@ -667,4 +667,1 @@ void mame_ui_manager::display_startup_screens(bool first_time)
++-#if defined(__EMSCRIPTEN__)
++-	// also disable for the JavaScript port since the startup screens do not run asynchronously
++ 	show_gameinfo = show_warnings = false;
++-#endif
+diff --git a/org.mamedev.MAME.desktop b/org.mamedev.MAME.nonag.desktop
+similarity index 86%
+rename from org.mamedev.MAME.desktop
+rename to org.mamedev.MAME.nonag.desktop
+index a42eaab..adab95a 100644
+--- a/org.mamedev.MAME.desktop
++++ b/org.mamedev.MAME.nonag.desktop
+@@ -1,5 +1,5 @@
+ [Desktop Entry]
+-Name=MAME
++Name=MAME (no-nag patch)
+ GenericName=Emulator
+ Comment=A multi-purpose emulation framework
+ Exec=mame
+diff --git a/org.mamedev.MAME.metainfo.xml b/org.mamedev.MAME.nonag.metainfo.xml
+similarity index 93%
+rename from org.mamedev.MAME.metainfo.xml
+rename to org.mamedev.MAME.nonag.metainfo.xml
+index bda153d..b41b827 100644
+--- a/org.mamedev.MAME.metainfo.xml
++++ b/org.mamedev.MAME.nonag.metainfo.xml
+@@ -1,11 +1,11 @@
+ <?xml version="1.0" encoding="UTF-8"?>
+ <component type="desktop-application">
+-  <id>org.mamedev.MAME</id>
++  <id>org.mamedev.MAME.nonag</id>
+   <metadata_license>CC0-1.0</metadata_license>
+   <project_license>GPL-2.0-or-later</project_license>
+-  <name>MAME</name>
++  <name>MAME (no-nag patch)</name>
+   <summary>
+-    MAME is a multi-purpose emulation framework.
++    Patch is not officially supported!
+   </summary>
+   <developer_name>MAMEDev and contributors</developer_name>
+   <description>
+@@ -25,9 +25,8 @@
+     <category>ArcadeGame</category>
+     <category>Emulator</category>
+   </categories>
+-  <url type="homepage">https://www.mamedev.org</url>
+-  <url type="vcs-browser">https://github.com/mamedev/mame</url>
+-  <launchable type="desktop-id">org.mamedev.MAME.desktop</launchable>
++  <url type="homepage">https://gist.github.com/zulc22/0816b00ebc1fa5a9b2d0db6005bcee7e</url>
++  <launchable type="desktop-id">org.mamedev.MAME.nonag.desktop</launchable>
+   <releases>
+     <release version="0.289" date="2026-07-31"/>
+     <release version="0.288" date="2026-05-29"/>
+diff --git a/org.mamedev.MAME.yaml b/org.mamedev.MAME.nonag.yaml
+similarity index 95%
+rename from org.mamedev.MAME.yaml
+rename to org.mamedev.MAME.nonag.yaml
+index df5879a..c42fc52 100644
+--- a/org.mamedev.MAME.yaml
++++ b/org.mamedev.MAME.nonag.yaml
+@@ -1,4 +1,4 @@
+-id: org.mamedev.MAME
++id: org.mamedev.MAME.nonag
+ runtime: org.kde.Platform
+ runtime-version: '6.11'
+ sdk: org.kde.Sdk
+@@ -89,10 +89,12 @@ modules:
+       - type: file
+         path: mame256x256.png
+       - type: file
+-        path: org.mamedev.MAME.desktop
++        path: org.mamedev.MAME.nonag.desktop
+       - type: file
+-        path: org.mamedev.MAME.metainfo.xml
++        path: org.mamedev.MAME.nonag.metainfo.xml
+       - type: file
+         path: mame.ini
+       - type: patch
+         path: ym3802.patch
++      - type: patch
++        path: nonag.patch
