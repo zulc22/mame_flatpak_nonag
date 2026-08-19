@@ -1,3 +1,16 @@
+### don't report bugs to MAMEdev while using this
+
+the purpose of this patch is to remove the warning screen that appears when a system is imperfectly
+emulated;
+
+this patch doesn't intentionally modify MAME outside of that, but i want anyone who would consider
+using this build and ones similar to it to know that MAMEdev has chosen not to provide an option
+to disable this popup by design.
+
+the screen is there specifically so you're less likely to report known bugs in the software to
+MAME's maintainers; if you decide to be lazy and _not_ reproduce anything you experience on actual
+unmodified MAME you're wasting their time.
+
 ### resource usage (compiling MAME generally, not just this)
 
 Compiling this yourself should take like half a day.
