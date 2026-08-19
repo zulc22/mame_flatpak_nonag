@@ -1,11 +1,3 @@
-diff --git a/gen_diff.sh b/gen_diff.sh
-new file mode 100755
-index 0000000..a444554
---- /dev/null
-+++ b/gen_diff.sh
-@@ -0,0 +1,2 @@
-+#!/usr/bin/sh
-+git diff --staged -M
 diff --git a/nonag.patch b/nonag.patch
 new file mode 100644
 index 0000000..6819b4b
@@ -21,19 +13,23 @@ index 0000000..6819b4b
 + 	show_gameinfo = show_warnings = false;
 +-#endif
 diff --git a/org.mamedev.MAME.desktop b/org.mamedev.MAME.nonag.desktop
-similarity index 86%
+similarity index 73%
 rename from org.mamedev.MAME.desktop
 rename to org.mamedev.MAME.nonag.desktop
-index a42eaab..adab95a 100644
+index a42eaab..bf7f0ec 100644
 --- a/org.mamedev.MAME.desktop
 +++ b/org.mamedev.MAME.nonag.desktop
-@@ -1,5 +1,5 @@
+@@ -1,8 +1,8 @@
  [Desktop Entry]
 -Name=MAME
 +Name=MAME (no-nag patch)
  GenericName=Emulator
  Comment=A multi-purpose emulation framework
  Exec=mame
+ Type=Application
+-Icon=org.mamedev.MAME
++Icon=org.mamedev.MAME.nonag
+ Categories=Game;ArcadeGame;Emulator
 diff --git a/org.mamedev.MAME.metainfo.xml b/org.mamedev.MAME.nonag.metainfo.xml
 similarity index 93%
 rename from org.mamedev.MAME.metainfo.xml
